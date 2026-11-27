@@ -64,6 +64,10 @@ df1["DEPOSIT_TYPE"] = (
 df1 = df1[full_vars]
 df2 = df2[full_vars]
 fdf = pd.concat([df1, df2], ignore_index=True)
+
+for col in categorical_vars:
+     fdf[col] = fdf[col].fillna("Unknown")
+
 fdf.to_csv("data.csv", index=False)
 # df1.to_csv("data1.csv", index=False)
 # df2.to_csv("data2.csv", index=False)
